@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8f2414">
+<title>Creator New Year Wishes 2027</title>
+<style>
+:root{color-scheme:dark;--gold:#ffca45;--cream:#f9f3e7}
+*{box-sizing:border-box}
+body{margin:0;background:#2b0805;color:#fff;font-family:system-ui,"Noto Sans Sinhala",sans-serif}
+main{width:min(100%,760px);margin:auto;padding:20px 14px 36px}
+header{text-align:center;padding:12px 0 18px}
+h1{font-size:clamp(1.35rem,5vw,2rem);margin:0;color:var(--gold)}
+header p{margin:7px 0 0;color:#f5d9bb;font-size:.95rem}
+.panel{background:#470f09;border:1px solid #b55832;border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:0 10px 28px #0005}
+label{display:block;font-weight:700;margin:0 0 7px;color:#ffe5a4}
+input{width:100%;padding:13px 14px;border:1px solid #d5a35a;border-radius:11px;background:#fff8e9;color:#351407;font-size:1rem;outline-offset:3px}
+.field{margin-bottom:13px}
+button{border:0;border-radius:12px;padding:13px 16px;font-weight:800;font-size:1rem;cursor:pointer}
+.primary{width:100%;background:linear-gradient(180deg,#ffe27c,#e9a91a);color:#421300;box-shadow:0 4px 0 #9c5b08}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.actions button{background:#f9f3e7;color:#53110b}
+.preview-wrap{background:#1c0403;border-radius:14px;padding:8px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;border-radius:8px}
+.note{font-size:.82rem;color:#e8cdb5;line-height:1.55;margin:12px 2px 0}
+footer{text-align:center;color:#c9a995;font-size:.8rem;margin-top:18px}
+@media(min-width:620px){main{padding-top:28px}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Creator New Year Wishes 2027</h1>
+<p>ඔබේ ආදරණීයයන්ට ඔබේ නමින්ම සුබ පැතුමක් යවන්න</p>
+</header>
+
+<section class="panel" aria-label="සුබ පැතුම් නිර්මාණය කරන්න">
+<div class="field">
+<label for="sender">සුබ පැතුම යවන කෙනාගේ නම (වෙතින්)</label>
+<input id="sender" maxlength="32" placeholder="ඔබේ නම ඇතුළත් කරන්න" autocomplete="name">
+</div>
+<div class="field">
+<label for="receiver">සුබ පැතුම ලබන කෙනාගේ නම (වෙත)</label>
+<input id="receiver" maxlength="32" placeholder="ලබන කෙනාගේ නම ඇතුළත් කරන්න">
+</div>
+<button class="primary" id="generate">සුබ පැතුම නිර්මාණය කරන්න</button>
+<p class="note">නම් දෙක ඇතුළත් කරලා නිර්මාණය කරන්න. ඉන්පසු පින්තූරය ඔබේ දුරකථනයට Save කරගන්න හෝ Share කරන්න.</p>
+</section>
+
+<section class="panel">
+<div class="preview-wrap"><canvas id="card" width="1024" height="1020" aria-label="අලුත් අවුරුදු සුබ පැතුම් කාඩ්පත"></canvas></div>
+<div class="actions">
+<button id="download">පින්තූරය Save කරන්න</button>
+<button id="share">Share කරන්න</button>
+</div>
+<p class="note" id="status" aria-live="polite">මුලින් නම් දෙක ඇතුළත් කර “සුබ පැතුම නිර්මාණය කරන්න” තෝරන්න.</p>
+</section>
+<footer>Creator • අවකාශයක නිදහස් හුස්ම</footer>
+</main>
+<script>
+const canvas=document.getElementById('card');
+const ctx=canvas.getContext('2d');
+const sender=document.getElementById('sender');
+const receiver=document.getElementById('receiver');
+const statusEl=document.getElementById('status');
+const poster=new Image();
+poster.src='assets/poster-template.png';
+
+function fitText(text,maxWidth,startSize){
+  let size=startSize;
+  ctx.font=`700 ${size}px "Noto Sans Sinhala", system-ui, sans-serif`;
+  while(ctx.measureText(text).width>maxWidth && size>18){
+    size-=2;
+    ctx.font=`700 ${size}px "Noto Sans Sinhala", system-ui, sans-serif`;
+  }
+  return size;
+}
+
+function drawName(text,x,y,maxWidth){
+  if(!text) return;
+  const size=fitText(text,maxWidth,28);
+  ctx.save();
+  ctx.font=`700 ${size}px "Noto Sans Sinhala", system-ui, sans-serif`;
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.fillStyle='#5c160c';
+  ctx.fillText(text,x,y,maxWidth);
+  ctx.restore();
+}
+
+function render(){
+  if(!poster.complete || !poster.naturalWidth) return;
+  ctx.clearRect(0,0,1024,1020);
+  ctx.drawImage(poster,0,0,1024,1020);
+  // 1st white bar (Sender - වෙතින්): center x=512, center y=729
+  drawName(sender.value.trim(),512,729,490);
+  // 2nd white bar (Receiver - වෙත): center x=512, center y=834
+  drawName(receiver.value.trim(),512,834,490);
+}
+
+poster.onload=()=>render();
+
+document.getElementById('generate').addEventListener('click',()=>{
+  if(!sender.value.trim()||!receiver.value.trim()){
+    statusEl.textContent='කරුණාකර නම් දෙකම ඇතුළත් කරන්න.';
+    return;
+  }
+  render();
+  statusEl.textContent='ඔබේ සුබ පැතුම් Card එක සූදානම්!';
+});
+
+sender.addEventListener('input',render);
+receiver.addEventListener('input',render);
+
+function dataBlob(){return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))}
+
+document.getElementById('download').addEventListener('click',async()=>{
+  if(!sender.value.trim()||!receiver.value.trim()){
+    statusEl.textContent='Save කිරීමට පෙර නම් දෙකම ඇතුළත් කරන්න.';return;
+  }
+  render();
+  const blob=await dataBlob();
+  if(!blob){statusEl.textContent='පින්තූරය සකස් කිරීමට නොහැකි වුණා.';return;}
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='Creator-New-Year-Wishes-2027.png';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  statusEl.textContent='පින්තූරය Download වුණා. ඔබේ Gallery / Downloads ෆෝල්ඩරය පරීක්ෂා කරන්න.';
+});
+
+document.getElementById('share').addEventListener('click',async()=>{
+  if(!sender.value.trim()||!receiver.value.trim()){
+    statusEl.textContent='Share කිරීමට පෙර නම් දෙකම ඇතුළත් කරන්න.';return;
+  }
+  render();
+  const blob=await dataBlob();
+  const file=new File([blob],'Creator-New-Year-Wishes-2027.png',{type:'image/png'});
+  try{
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({title:'Creator New Year Wishes 2027',text:'ඔබට සුබ අලුත් අවුරුද්දක් වේවා!',files:[file]});
+    }else{
+      statusEl.textContent='මෙම browser එකේ direct image sharing නොමැත. “පින්තූරය Save කරන්න” භාවිතා කරන්න.';
+    }
+  }catch(e){if(e.name!=='AbortError')statusEl.textContent='Share කිරීම මේ browser එකෙන් ලබාගත නොහැකි වුණා.';}
+});
+</script>
+</body>
+</html>
